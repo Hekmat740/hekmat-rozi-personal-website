@@ -6,14 +6,14 @@ const navigation = document.querySelector('.nav-links');
 menuButton.addEventListener('click', () => {
   const isExpanded = menuButton.getAttribute('aria-expanded') === 'true';
   menuButton.setAttribute('aria-expanded', String(!isExpanded));
-  menuButton.setAttribute('aria-label', isExpanded ? 'باز کردن فهرست' : 'بستن فهرست');
+  menuButton.setAttribute('aria-label', isExpanded ? 'Open menu' : 'Close menu');
   navigation.classList.toggle('is-open', !isExpanded);
 });
 
 navigation.querySelectorAll('a').forEach((link) => {
   link.addEventListener('click', () => {
     menuButton.setAttribute('aria-expanded', 'false');
-    menuButton.setAttribute('aria-label', 'باز کردن فهرست');
+    menuButton.setAttribute('aria-label', 'Open menu');
     navigation.classList.remove('is-open');
   });
 });
